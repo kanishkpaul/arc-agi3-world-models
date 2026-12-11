@@ -1,160 +1,126 @@
-<p align="center">
-  <img src="assets/hero.svg" alt="ARC research record by Kanishk Paul. Learning the rule from a few examples." width="100%">
-</p>
+# Eight months building ARC agents
 
-<p align="center">
-  <a href="#0sr--70-of-400-from-84-kb"><b>0SR</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#arc-agi-3--learning-games-by-playing-them"><b>ARC-AGI-3</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#eight-months"><b>Timeline</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="docs/rigour.md"><b>Rigour</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="docs/README.md"><b>Full record</b></a>
-</p>
+I'd been following ARC-AGI since 2024. In 2025 I was already dabbling in neurosymbolic AI. That’s when I read [SymbCoT](https://aclanthology.org/2024.acl-long.720/).
 
-<p align="center">
-  <a href="https://github.com/kanishkpaul/arc-agi3-world-models/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kanishkpaul/arc-agi3-world-models/ci.yml?branch=main&style=flat-square&label=tests&labelColor=10151c" alt="Tests"></a>
-  <a href="scripts/verify_results.py"><img src="https://img.shields.io/badge/every_number-verified_in_CI-30a46c?style=flat-square&labelColor=10151c" alt="Every number verified in CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3e63dd?style=flat-square&labelColor=10151c" alt="MIT license"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11+-ffc53d?style=flat-square&labelColor=10151c" alt="Python 3.11+"></a>
-</p>
+On April 3, 2026, I had a dream about category theory and came out of it with an idea for a world model. I wrote it down in my notebook, wrote the code just after midnight on April 4, and posted the first results on April 5.
 
-<br>
+[<img src="assets/april-5-post.png" width="520" alt="Screenshot of my April 5 post about TCCA and the first ARC-AGI-3 run">](https://x.com/kanishkpaul/status/2040693559297478707)
 
-<p align="center">
-  <img src="assets/stats.svg" alt="70 of 400 on ARC-AGI-1 public evaluation with no weights and no LLM; the whole solver is 84 KB; 0.38 seconds of CPU per task; Kaggle ARC Prize 2026 rank 1,377 of 5,012." width="100%">
-</p>
+[My April 5 post on X](https://x.com/kanishkpaul/status/2040693559297478707)
 
-ARC asks a system to infer a rule from a handful of examples, or, in ARC-AGI-3, to learn an unfamiliar game by playing it. Between April and November 2026 I built seven research systems against it. This repository is their public record: the results, the conditions they were measured under, and the evidence that the numbers are what they say.
+The other reason I started was that I couldn't afford to run frontier models. So I had a question. **Does intelligence have to be that expensive?** I picked ARC because it was hard. If a small system could get anywhere on it, I'd have something worth looking into.
 
-**The methods are private until the papers are out.** Everything here is an outcome you can check, not a recipe.
+## Best results
 
-<br>
-
-## 0SR — 70 of 400, from 84 KB
-
-<p align="center">
-  <img src="assets/0sr/0sr-live.gif" alt="0SR solving public ARC evaluation tasks live: demonstration pairs at the top, the test input on the left, and the answer written cell by cell on the right" width="100%">
-</p>
-<p align="center"><sub>Live and unedited: 0SR solving public evaluation tasks. <a href="assets/0sr/0sr-live.mp4">Full-resolution MP4</a>.</sub></p>
-
-0SR solves **70 of the 400 ARC-AGI-1 public evaluation tasks** with no pretrained weights, no language model and no network. The whole solver is one C file, built as an **84 KB binary** that links only libc. It takes **0.38 s of CPU per task**.
-
-| Measure | Result |
+| System | Best results |
 | :--- | :--- |
-| ARC-AGI-1 public evaluation | **70 / 400** · 17.5% · 95% CI 14.1–21.5% |
-| Last gate, against the unchanged control | **+20 tasks, 0 lost** · McNemar p = 1.9 × 10⁻⁶ |
-| C port against its reference | **0 differences** in 6,240 paired task runs |
-| Solver | 93 KB source · 84 KB binary · 161 MB peak memory |
+| [Zerostar](#zerostar) | **49.50%** and **7 wins** on the 25 public games. **28.40** on Kaggle public and **31.70** on the final private board, **1,121st of 4,926**. |
+| [0SR](#0sr) | **76/400** on ARC-AGI-1 and **7/120** on ARC-AGI-2. **93 KB** of C source in the November 7 port. |
+| [Virgil CX](#virgil-cc-and-cx) | **2.23%** on the public games with exploration and replay · **15 MB**. |
 
-<p align="center">
-  <img src="assets/0sr-progress.svg" alt="Tasks solved on the ARC-AGI-1 public evaluation: 10 on October 29, 34 on October 30, 50 on November 6, 70 on November 7, 2026" width="100%">
-</p>
+## Why ARC-AGI?
 
-<sub>The public evaluation set was inspected during earlier development, so 70/400 is descriptive, not a held-out estimate. ARC-AGI-2: 0 of the 113 tasks it does not share with ARC-AGI-1. Nothing has been scored on hidden sets yet. → <a href="docs/results/0sr.md">Full 0SR card</a></sub>
+In [On the Measure of Intelligence, §II.2.1](https://arxiv.org/html/1911.01547#S2.SS2.SSS1), François Chollet puts it this way.
 
-<br>
+> intelligence is the rate at which a learner turns its experience and priors into new skills
 
-## ARC-AGI-3 — learning games by playing them
+A score tells you what a system can do today. Fluid intelligence is about how quickly it can pick up a skill when the task is new. To measure that, you have to account for what it already knows, how much practice it gets, and how far it has to generalize.
 
-ARC-AGI-3 drops an agent into turn-based games with no instructions. It has to discover the controls, the rules and the goal, then win efficiently. Scores measure **action efficiency against human players**, not the share of games solved.
+In ARC-AGI-3 you get a screen and some controls. You have to find out what the controls do, what the rules are, and what winning even looks like. I wanted to see how much a small agent could learn from a few actions. With 0SR I went back to static ARC and asked what a solver could pick up from a few example grids. [ARC-AGI-3](https://arcprize.org/arc-agi/3)
 
-<table>
-  <tr>
-    <td width="66%" valign="top">
+## TCCA
 
-| Milestone | Result |
-| :--- | :--- |
-| **Kaggle ARC Prize 2026**<br><sub>hidden games · Zerostar</sub> | **28.40** · rank **1,377 of 5,012** |
-| **Best single pass, 25 public games**<br><sub>Zerostar · configuration C</sub> | **49.50%** · 106 of 183 levels · 7 games won |
-| **A level from a model plan**<br><sub>Virgil · LS20</sub> | Level 1 in **76 actions**, replayable |
-| **Exact reproduction**<br><sub>Virgil CX · frozen commits</sub> | 2.23% and 0.56% reproduced to the digit |
+The one from the dream. I tried using ideas from category theory to build a symbolic world model that could get started without pretraining. I got **0.263%** using Kaggle-style scoring on the 25 public games, with **5 of 183 levels** cleared in that run. My best Kaggle submission scored **0.23** on the public leaderboard (the semi-private split) and **0.14** on the private leaderboard.
 
-</td>
-    <td width="34%" valign="top" align="center">
-      <img src="evidence/virgil-ls20-v1/run.gif" alt="Recorded Virgil run completing the first LS20 level" width="100%"><br>
-      <sub>Virgil completing LS20 level 1. <a href="docs/virgil-result-card.md">Replay it yourself →</a></sub>
-    </td>
-  </tr>
-</table>
+![TCCA recorded results across 25 public games](assets/architecture-demos/tcca-results.gif)
 
-<sub>Zerostar was built on a public community baseline notebook. Public-game and hidden-game scores answer different questions: the configuration that scored 49.50% on the public games scored 6.15 on the leaderboard. → <a href="docs/results/kaggle.md">Leaderboard record</a> · <a href="docs/results/arc-agi-3-public25.md">Every public-game run</a></sub>
+[Run data and score](docs/results/prototypes.md#tcca)
 
-<br>
+## IWM
 
-## Eight months
+I wanted the model to learn rules from what changed after an action. In a real game, a HUD update or an animation could look like a rule. Then the planner would act on it. It got **0 levels in 266 actions** across four games. This was the run that made me take the screen-to-state step much more seriously.
 
-<p align="center">
-  <img src="assets/timeline.svg" alt="Timeline: TCCA in April, IWM and Categorical Cat in June and July, Virgil in July, N-pass in September, 0SR and Zerostar in late October and November 2026" width="100%">
-</p>
+![IWM recorded action counts for four games with zero completions](assets/architecture-demos/iwm-run.gif)
 
-Each line was a separate bet, recorded with its outcome whether it worked or not. → <a href="docs/history.md">Dated history</a>
+[What went wrong](docs/current_failure_analysis.md) · [Run data](docs/results/prototypes.md#iwm)
 
-<br>
+## Categorical Cat
 
-## How the numbers are kept honest
+Here I tried giving the model scenes to work with, so it could predict what an action would change. It got **2/2** on the held-out toy transitions and **206/250 (82.4%)** on the masked LS20 log it was fitted to. A separate run got **3 levels** across 24 saved games.
 
-- **Pre-registered.** Each experiment states its arms, metric, promotion rule and kill rule before it runs. Directions that miss are killed, and their numbers are kept.
-- **Gated.** Public evaluation sets are scored only at milestone gates. A change is promoted only if it gains on development, loses nothing on validation, and holds on fresh instances.
-- **Replicated.** Headline runs are repeated, ports are checked answer for answer, and local scores are matched to the official scorer.
-- **Checkable.** Every aggregate here comes from a published table. The tables are recomputed in CI, and the figures above are generated from them.
+![Categorical Cat recorded exact-match results and identity baselines](assets/architecture-demos/categorical-cat-results.gif)
 
-→ <a href="docs/rigour.md">How results are kept honest</a> · <a href="docs/evaluation.md">Evaluation guide</a> · <a href="docs/public-scope.md">Public scope</a>
+[Prediction checks and game runs](docs/results/prototypes.md#categorical-cat)
 
-<br>
+## Virgil CC and CX
 
-## Papers in preparation
+I built Virgil to learn by trying things in the game. In CC, a world model let it search for a plan and check what happened after each action. CC could also explore, save sequences that worked, and replay them in a fresh game.
 
-- A weight-free static-ARC solver under 100 KB
-- What limits agents on interactive ARC-AGI-3 games, measured against human play
-- Evaluating world models learned from interaction
+In CX I gave it a way to test guesses about the rules and what the goal might be, then look for a route through the game using what it had observed. CX got **2.23%** across the 25 public games with exploration and fresh replay.
 
-Methods, analyses and code will appear with the papers.
+![Virgil’s recorded LS20 replay](evidence/virgil-ls20-v1/run.gif)
 
-<br>
+[CC and CX scores](docs/results/virgil-cx.md) · [The 76-action trace](docs/virgil-result-card.md)
 
-<details>
-<summary><b>Run the checks and the public library</b></summary>
-<br>
+## Virgil N-pass
 
-Requires Python 3.11+ and NumPy. No API key and no GPU.
+I let it play each game twice. The first play was for finding things out. On the second play it started fresh, replayed what had worked, and tried to get further.
 
-```bash
+| Play | All levels, all games | All levels, scoring games | Completed levels, all games | Completed levels, scoring games |
+| :--- | ---: | ---: | ---: | ---: |
+| Discovery | 0.57673% | 1.02987% | 14.36331% | 25.64876% |
+| Replay | 1.34157% | 2.39566% | 36.51663% | 65.20827% |
+| Best score per game | **1.44495%** | 2.58027% | 38.66382% | **69.04253%** |
+
+**69.04253%** is the score on completed levels across the **14 games that scored**. **1.44495%** uses all 25 games and all 183 levels.
+
+![Virgil N-pass recorded discovery and replay scores across all games and levels](assets/architecture-demos/virgil-npass-results.gif)
+
+[Per-game results and how I counted them](docs/results/npass.md) · [Full matrix CSV](evidence/results-v3/npass-matrix.csv)
+
+## Zerostar
+
+I built my own harness to run and score Zerostar. My best public-game run got **49.50%**, cleared **106 of 183 levels**, and won **7 games**. On Kaggle I got **28.40** on the public board and **31.70** on the final private board.
+
+![Zerostar recorded levels and wins for the 49.50 percent public-game run](assets/architecture-demos/zerostar-results.gif)
+
+[All three public-game runs](docs/results/arc-agi-3-public25.md) · [Kaggle results](docs/results/kaggle.md)
+
+## 0SR
+
+I wanted to see how small I could make an ARC solver. 0SR takes the example grids and searches for a program that fits them. No pretrained weights. The best runs got **76/400 on ARC-AGI-1** and **7/120 on ARC-AGI-2**. The November 7 port was **93 KB of C source** and compiled to an **84 KB binary**.
+
+[![0SR solving a grid task in the recorded demo](assets/0sr/0sr-preview.gif)](assets/0sr/0sr-live.mp4)
+
+[0SR runs and measurements](docs/results/0sr.md) · [Full demo video](assets/0sr/0sr-live.mp4)
+
+## Verify and reproduce
+
+I put the [results and the numbers behind them](evidence/results-v3/README.md) in the repo. You can check all seven with the offline script. If you want to see an actual game run, replay LS20 against the official environment.
+
+**Check the saved results · Python 3.11+**
+
+```sh
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
-
-pytest -q                         # library, evidence-integrity and table checks
-python scripts/verify_results.py  # recompute every published aggregate
-python examples/verify_demo.py    # offline replay evaluation of world models
-python scripts/make_figures.py    # regenerate the README figures from the records
+python -m pip install -e ".[dev]"
+python scripts/verify_results.py
+python -m pytest -q
 ```
 
-`arc3_substrate` is a small offline library for ARC-AGI-3: grid perception, transition logging, a `WorldModel` prediction protocol and a replay evaluator. The example scores an identity baseline against a recorded-answer oracle. The oracle exists to validate the evaluator; it is not an induced model.
+**Replay LS20 · Python 3.12+**
 
-The LS20 replay is a separate online check against the official environment:
-
-```bash
-pip install arc-agi==0.9.9
+```sh
+python3.12 -m venv .venv-replay
+source .venv-replay/bin/activate
+python -m pip install arc-agi==0.9.9 numpy
 python evidence/virgil-ls20-v1/replay_trace.py
 ```
 
-</details>
+You should see `verified 76 actions on ls20-9607627b: levels 0 -> 1`. The SDK downloads the public game into `environment_files/` on the first run.
 
-<details>
-<summary><b>Repository guide</b></summary>
-<br>
+[Result cards](docs/README.md) · [How I measured the scores](docs/evaluation.md) · [Reruns and checks](docs/rigour.md) · [Timeline](docs/history.md) · [What's public](docs/public-scope.md)
 
-```text
-arc3_substrate/   Offline perception, logging and replay evaluation
-assets/           Figures (generated) and the 0SR video
-docs/             Result cards, rigour, evaluation guide, history, public scope
-evidence/         Sanitized tables and records: results-v1, results-v2, LS20 trace
-examples/         Offline demonstration
-scripts/          Table verification, figure generation, installed-wheel check
-tests/            Library, evidence-integrity and result-table checks
-```
+---
 
-</details>
-
-<br>
-
-<p align="center">
-  <b>Kanishk Paul</b><br>
-  <a href="https://kanishkpaul.com/research">Research</a> · <a href="https://github.com/kanishkpaul">GitHub</a><br>
-  <sub>Code is MIT-licensed. Cite via <a href="CITATION.cff"><code>CITATION.cff</code></a>.</sub>
-</p>
+I'm **Kanishk Paul**. I work on world models and symbolic AI. I think intelligence should be free and open source, and it should run efficiently on any device. [Research](https://kanishkpaul.com/research) · [GitHub](https://github.com/kanishkpaul) · [X](https://x.com/kanishkpaul) · [Cite this work](CITATION.cff)

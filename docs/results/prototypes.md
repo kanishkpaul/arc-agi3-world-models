@@ -1,50 +1,24 @@
-# Historical prototypes
+# The early ARC-AGI-3 runs
 
-[← Research record](../README.md) · [Evaluation guide](../evaluation.md)
-
-These experiments preceded Virgil. The public library is their evaluation companion; it does not contain their full agent implementations.
+[All results](../README.md) · [Saved outcome rows](../../evidence/results-v3/outcomes.json)
 
 ## TCCA
 
-| Measurement | Recorded value |
-| :--- | ---: |
-| Mean action-efficiency score | 0.256726225% |
-| Public games evaluated | 25 |
-| Games with nonzero score | 4 |
-| Completed levels | 4 / 183 |
-| Recorded actions | 11,217 |
-| Elapsed time | 202.55 seconds |
+The April agent. My best archived sweep got **0.2634608%** on the 25 public games, with **5/183 levels** in **50,000 actions** and **506.51 seconds**. My best Kaggle submission scored **0.23** on the public leaderboard and **0.14** on the private leaderboard.
 
-**Evidence:** the preserved offline public-benchmark summary associated with the April 18, 2026 checkpoint. A sanitized [per-game table](../../evidence/results-v1/tcca-per-game.csv) supports the aggregate arithmetic. The underlying benchmark implementation and full run records remain private.
-
-**Interpretation:** a working offline baseline with limited completion. The prototype included game-specific behavior; this result is not evidence of general autonomous mechanic induction. No new run is recorded for the final historical fix commit.
+The earlier sweep got four levels on a smaller budget. TCCA had an LS20-specific bootstrap. [Earlier sweep](../../evidence/results-v1/tcca-per-game.csv) · [Kaggle scores](kaggle.md)
 
 ## IWM
 
-| Measurement | Recorded value |
-| :--- | ---: |
-| Locally observed completed levels | 0 |
-| Games touched | 4 |
-| Logged actions | 266 |
-| Finalized server score | Unavailable |
-
-**Evidence:** June 21, 2026 interrupted API-run stop report. The run was stopped before completion, and the final scorecard close returned an error. Zero observed levels must not be converted into a finalized official score.
-
-**Interpretation:** the historical live attempt did not complete a level. Its toy demonstrations do not establish live-game transfer. The [previously public failure note](../current_failure_analysis.md) remains available as historical context.
+On June 21 I tried it live. It took **266 actions** across **four games**, cleared **zero levels**, and stopped before the scorecard finished. [What went wrong](../current_failure_analysis.md)
 
 ## Categorical Cat
 
-| Measurement | Recorded value |
-| :--- | ---: |
-| Online score | 0.0% |
-| Environments played | 11 of 25 planned |
-| Completed levels | 0 |
-| Official recorded actions | 1,978 |
+| Check | Result |
+| :--- | :--- |
+| Held-out toy transitions | **2/2 (100%)** exact. Copying the previous state got **0%**. |
+| Masked LS20 log | **206/250 (82.4%)** exact. Copying the previous state got **66.8%**. |
+| July 12 frontier run | **3 levels** in the 24 games I had saved. |
+| July 2 official scorecard | **0.0%** across 11 games, with 1,978 actions. |
 
-**Evidence:** July 2, 2026 online run report and persisted scorecard. The sweep was stopped early; this is not a completed 25-game evaluation. The neural proposer produced no verified rules in that run.
-
-**Interpretation:** the initial online attempt failed to complete a level. Previously reported template-induced held-out toy-log exact match of 1.00 versus an identity baseline of 0.00 is a separate, narrow offline result. It does not imply successful live induction or general transfer.
-
-## Evidence boundary
-
-These are documented historical results. Only sanitized outcome measurements are included in this update. Source implementations, detailed experiment configurations, and raw solver traces remain private. See the [summary records](../../evidence/results-v1/records.json) for dates and provenance labels.
+I fitted and scored the masked LS20 predictions on the same log. The July 2 and July 12 numbers are separate runs. [Check the counts](../../evidence/results-v3/README.md#reproduction)

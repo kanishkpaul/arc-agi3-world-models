@@ -1,7 +1,7 @@
-"""Render the README figures (SVG) from the published records.
+"""Build the SVGs from the saved results.
 
-Every number drawn here is read from evidence/results-v2/records.json, so the
-figures cannot drift from the checked tables. Run from the repository root:
+The score cards use results-v3. The progress chart uses the older results-v2
+checkpoints. Run this from the repo root.
 
     python scripts/make_figures.py
 """
@@ -91,10 +91,10 @@ def hero() -> str:
 <rect width="1280" height="440" rx="24" fill="url(#dots)"/>
 <rect width="1280" height="440" rx="24" fill="url(#glow)"/>
 <text x="64" y="92" fill="{FAINT}" font-family="{MONO}" font-size="14" letter-spacing="3">ARC RESEARCH RECORD  ·  APR – NOV 2026</text>
-<text x="62" y="176" fill="{INK}" font-family="{SANS}" font-size="62" font-weight="700" letter-spacing="-1.5">Learning the rule</text>
-<text x="62" y="248" fill="{INK}" font-family="{SANS}" font-size="62" font-weight="700" letter-spacing="-1.5">from a <tspan fill="{ARC['yellow']}">few</tspan> examples.</text>
-<text x="64" y="304" fill="{MUTED}" font-family="{SANS}" font-size="20">A weight-free static-ARC solver in 84 KB, and agents that</text>
-<text x="64" y="333" fill="{MUTED}" font-family="{SANS}" font-size="20">learn the rules of unseen ARC-AGI-3 games by playing them.</text>
+<text x="62" y="176" fill="{INK}" font-family="{SANS}" font-size="62" font-weight="700" letter-spacing="-1.5">Eight months</text>
+<text x="62" y="248" fill="{INK}" font-family="{SANS}" font-size="62" font-weight="700" letter-spacing="-1.5">building <tspan fill="{ARC['yellow']}">ARC agents</tspan></text>
+<text x="64" y="304" fill="{MUTED}" font-family="{SANS}" font-size="20">I started with a world model I thought up in a dream.</text>
+<text x="64" y="333" fill="{MUTED}" font-family="{SANS}" font-size="20">I ended up with seven ways of trying to solve ARC.</text>
 {palette}
 <text x="292" y="396" fill="{FAINT}" font-family="{MONO}" font-size="13" letter-spacing="1">KANISHK PAUL</text>
 {grid(gx, gy, n, s, gap, seeds)}
@@ -105,23 +105,22 @@ def hero() -> str:
 <text x="{ox - 10}" y="{gy + side + 44}" fill="{FAINT}" font-family="{MONO}" font-size="12" letter-spacing="2">OUTPUT</text>
 '''
     return svg(1280, 440, 'ARC research record — Kanishk Paul',
-               'Learning the rule from a few examples. A small coloured-grid puzzle: three seeds on the input become rays on the output.',
+               'Eight months building ARC agents. Three coloured seeds become rays in an example grid.',
                body)
 
 
-def tiles(rec: dict[str, dict]) -> str:
-    a1 = rec['0sr-arc1-public-eval']['metrics']
-    cport = rec['0sr-c-port']['metrics']
-    kag = rec[KAGGLE_BEST]['metrics']
+def tiles(scores: dict[str, dict]) -> str:
+    a1, a2 = scores['0sr']['arc1'], scores['0sr']['arc2']
+    kag = scores['zerostar']
     items = [
         (f"{a1['solved']}/{a1['tasks']}", ARC['yellow'], 'ARC-AGI-1 PUBLIC EVAL',
-         f"{a1['solved_percent']:.1f}% · no weights · no LLM"),
-        (f"{round(cport['binary_bytes'] / 1000)} KB", ARC['green'], 'THE WHOLE SOLVER',
-         'one C file · libc only'),
-        (f"{a1['cpu_seconds_per_task_mean']:.2f} s", ARC['sky'], 'CPU PER TASK',
-         f"{a1['peak_memory_mb']} MB peak memory"),
-        (f"#{kag['rank']:,}", ARC['red'], 'KAGGLE ARC PRIZE 2026',
-         f"ARC-AGI-3 · of {kag['field_size']:,} teams"),
+         '0SR · November 12 run'),
+        (f"{a2['solved']}/{a2['tasks']}", ARC['green'], 'ARC-AGI-2 PUBLIC EVAL',
+         '0SR · November 30'),
+        (f"{kag['kaggle_final_private']:.2f}", ARC['red'], 'KAGGLE PRIVATE BOARD',
+         f"#{kag['final_position']:,} of {kag['final_teams']:,} teams"),
+        (f"{scores['virgil']['cx_research_rhae_percent']:.2f}%", ARC['sky'],
+         'VIRGIL CX', 'Public games · explore and replay'),
     ]
     w, h, gap = 302, 176, 24 / 3
     out = []
@@ -135,7 +134,7 @@ def tiles(rec: dict[str, dict]) -> str:
   <text x="24" y="148" fill="{MUTED}" font-family="{SANS}" font-size="16">{sub}</text>
 </g>''')
     return svg(1232, h, 'Headline numbers',
-               'ARC-AGI-1 public evaluation score, solver size, CPU per task, and Kaggle ARC Prize 2026 rank.',
+               'Static ARC public evaluation scores, final Kaggle private score and rank, and the Virgil CX public-game score.',
                '\n'.join(out) + '\n')
 
 
@@ -187,7 +186,7 @@ def progress(rec: dict[str, dict]) -> str:
                '\n'.join(out) + '\n')
 
 
-def timeline(rec: dict[str, dict]) -> str:
+def timeline(scores: dict[str, dict]) -> str:
     W, H = 1232, 320
     d0, d1 = date(2026, 3, 25), date(2026, 11, 20)
     L, R = 48, 48
@@ -212,31 +211,32 @@ def timeline(rec: dict[str, dict]) -> str:
         anchor = m['anchor']
         dx = -8 if anchor == 'end' else 8
         out.append(f'<text x="{x + dx:.1f}" y="{top}" text-anchor="{anchor}" fill="{INK}" font-family="{SANS}" font-size="16" font-weight="700">{m["name"]}</text>')
-        out.append(f'<text x="{x + dx:.1f}" y="{top + 20}" text-anchor="{anchor}" fill="{MUTED}" font-family="{SANS}" font-size="13">{m["note"](rec)}</text>')
+        out.append(f'<text x="{x + dx:.1f}" y="{top + 20}" text-anchor="{anchor}" fill="{MUTED}" font-family="{SANS}" font-size="13">{m["note"](scores)}</text>')
     return svg(W, H, 'Research timeline',
                'Dated milestones of the research lines from April to November 2026.',
                '\n'.join(out) + '\n')
 
 
-KAGGLE_BEST = 'kaggle-zerostar-attempt-1'
 MILESTONES = [
-    dict(date='2026-04-18', row=0, anchor='start', name='TCCA', color='grey', note=lambda r: 'first offline benchmark'),
+    dict(date='2026-04-05', row=0, anchor='start', name='TCCA', color='grey', note=lambda r: 'first results posted'),
     dict(date='2026-07-02', row=1, anchor='start', name='IWM → Categorical Cat', color='magenta', note=lambda r: 'learned-model prototypes'),
     dict(date='2026-07-19', row=0, anchor='start', name='Virgil', color='green', note=lambda r: 'LS20 level from a model plan'),
     dict(date='2026-09-12', row=2, anchor='end', name='N-pass', color='blue', note=lambda r: '17 levels on 25 public games'),
-    dict(date='2026-10-30', row=0, anchor='end', name='0SR', color='yellow', note=lambda r: 'static ARC: ' + ' → '.join(str(p['tasks_solved']) for p in r['0sr-arc1-progression']['metrics']['points']) + ' of 400'),
+    dict(date='2026-10-30', row=0, anchor='end', name='0SR', color='yellow',
+         note=lambda r: f"later reached {r['0sr']['arc1']['solved']}/400 on ARC-AGI-1"),
     dict(date='2026-11-01', row=1, anchor='end', name='Zerostar', color='red',
-         note=lambda r: f"Kaggle #{r[KAGGLE_BEST]['metrics']['rank']:,} of {r[KAGGLE_BEST]['metrics']['field_size']:,}"),
+         note=lambda r: f"Kaggle final private · {r['zerostar']['kaggle_final_private']:.2f}"),
 ]
 
 
 def main() -> None:
     rec = records()
+    scores = json.loads((ROOT / 'evidence/results-v3/scores.json').read_text())
     OUT.mkdir(exist_ok=True)
     (OUT / 'hero.svg').write_text(hero())
-    (OUT / 'stats.svg').write_text(tiles(rec))
+    (OUT / 'stats.svg').write_text(tiles(scores))
     (OUT / '0sr-progress.svg').write_text(progress(rec))
-    (OUT / 'timeline.svg').write_text(timeline(rec))
+    (OUT / 'timeline.svg').write_text(timeline(scores))
     print('wrote', ', '.join(p.name for p in sorted(OUT.glob('*.svg'))))
 
 

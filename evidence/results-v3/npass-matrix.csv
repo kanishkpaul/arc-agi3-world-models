@@ -1,0 +1,13 @@
+play,level_scope,game_scope,rhae_percent,game_count
+discovery,all,all,0.57673,25
+discovery,all,scoring,1.02987,14
+discovery,completed,all,14.36331,25
+discovery,completed,scoring,25.64876,14
+replay,all,all,1.34157,25
+replay,all,scoring,2.39566,14
+replay,completed,all,36.51663,25
+replay,completed,scoring,65.20827,14
+best,all,all,1.44495,25
+best,all,scoring,2.58027,14
+best,completed,all,38.66382,25
+best,completed,scoring,69.04253,14

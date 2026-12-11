@@ -117,3 +117,27 @@ def test_v2_bundle_has_no_paths_addresses_or_identifiers():
         assert '@' not in text, path.name
         assert '/Users' not in text and '~/' not in text, path.name
         assert not guid.search(text), path.name
+
+
+def test_v3_requires_all_npass_score_variants(tmp_path):
+    from scripts.verify_results import verify_v3
+
+    checkout = tmp_path / 'checkout'
+    shutil.copytree(ROOT / 'evidence', checkout / 'evidence')
+    bundle = checkout / 'evidence/results-v3'
+    matrix = bundle / 'npass-matrix.csv'
+    rows = matrix.read_text().splitlines()
+    matrix.write_text('\n'.join(rows[:-1]) + '\n')
+    _rehash(bundle, matrix.name)
+
+    with pytest.raises(ValueError, match='incomplete or duplicate score matrix'):
+        verify_v3(checkout)
+
+
+def test_v3_tcca_kaggle_scores_match_the_submission_receipt():
+    from scripts.verify_results import verify_v3
+
+    results = verify_v3(ROOT)
+    assert results['tcca']['kaggle_public'] == 0.23
+    assert results['tcca']['kaggle_private'] == 0.14
+    assert results['virgil']['cc_kaggle_public'] == 0.21

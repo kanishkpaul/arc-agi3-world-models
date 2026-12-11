@@ -1,0 +1,8 @@
+{
+  "schema_version": 3,
+  "checksums": {
+    "outcomes.json": "c3358fd4b9d74943057d9e28ea425fa88cc124ba26fc43cdd02ca4d9bc6baa96",
+    "scores.json": "884e568f060e07cb382ebbbdefbbbb49ac4a16144e26f4c480ee857a01b23d92",
+    "npass-matrix.csv": "117eaf9c3a014c675eec3fcb076dbec8548823bcca24ab58db89cdacef086737"
+  }
+}

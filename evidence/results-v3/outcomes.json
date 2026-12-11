@@ -1,0 +1,1082 @@
+{
+  "tcca_games": [
+    {
+      "game_id": "ar25-e3c63847",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 2000
+    },
+    {
+      "game_id": "bp35-0a0ad940",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 2000
+    },
+    {
+      "game_id": "cd82-fb555c5d",
+      "score_percent": 0.16538764266036993,
+      "levels": 1,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "cn04-65d47d14",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "dc22-4c9bff3e",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "ft09-0d8bbf25",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "g50t-5849a774",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 2000
+    },
+    {
+      "game_id": "ka59-9f096b4a",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 2000
+    },
+    {
+      "game_id": "lf52-271a04aa",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 10,
+      "actions": 2000
+    },
+    {
+      "game_id": "lp85-305b61c3",
+      "score_percent": 2.7777777777777777,
+      "levels": 1,
+      "levels_total": 8,
+      "actions": 2000
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "score_percent": 3.5714285714285716,
+      "levels": 1,
+      "levels_total": 7,
+      "actions": 2000
+    },
+    {
+      "game_id": "m0r0-dadda488",
+      "score_percent": 0.07139882191943833,
+      "levels": 1,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "r11l-aa269680",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "re86-4e57566e",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 2000
+    },
+    {
+      "game_id": "s5i5-a48e4b1d",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 2000
+    },
+    {
+      "game_id": "sb26-7fbdac44",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 2000
+    },
+    {
+      "game_id": "sc25-f9b21a2f",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "sk48-41055498",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 2000
+    },
+    {
+      "game_id": "sp80-0ee2d095",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "su15-4c352900",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 2000
+    },
+    {
+      "game_id": "tn36-ab4f63cc",
+      "score_percent": 0.0005277829746830189,
+      "levels": 1,
+      "levels_total": 7,
+      "actions": 2000
+    },
+    {
+      "game_id": "tr87-cd924810",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 2000
+    },
+    {
+      "game_id": "tu93-2b534c15",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 2000
+    },
+    {
+      "game_id": "vc33-9851e02b",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 2000
+    },
+    {
+      "game_id": "wa30-ee6fef47",
+      "score_percent": 0.0,
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 2000
+    }
+  ],
+  "iwm_games": [
+    {
+      "game_id": "ls20-9607627b",
+      "levels": 0,
+      "actions": 80,
+      "probes": 80
+    },
+    {
+      "game_id": "s5i5-18d95033",
+      "levels": 0,
+      "actions": 50,
+      "probes": 50
+    },
+    {
+      "game_id": "g50t-5849a774",
+      "levels": 0,
+      "actions": 80,
+      "probes": 80
+    },
+    {
+      "game_id": "tn36-ef4dde99",
+      "levels": 0,
+      "actions": 56,
+      "probes": 56
+    }
+  ],
+  "cat_official_games": [
+    {
+      "game_id": "ft09-0d8bbf25",
+      "score": 0.0,
+      "actions": 121,
+      "levels": 0
+    },
+    {
+      "game_id": "ka59-38d34dbb",
+      "score": 0.0,
+      "actions": 252,
+      "levels": 0
+    },
+    {
+      "game_id": "sk48-d8078629",
+      "score": 0.0,
+      "actions": 250,
+      "levels": 0
+    },
+    {
+      "game_id": "wa30-ee6fef47",
+      "score": 0.0,
+      "actions": 244,
+      "levels": 0
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "score": 0.0,
+      "actions": 251,
+      "levels": 0
+    },
+    {
+      "game_id": "tu93-0768757b",
+      "score": 0.0,
+      "actions": 183,
+      "levels": 0
+    },
+    {
+      "game_id": "lf52-271a04aa",
+      "score": 0.0,
+      "actions": 245,
+      "levels": 0
+    },
+    {
+      "game_id": "tr87-cd924810",
+      "score": 0.0,
+      "actions": 242,
+      "levels": 0
+    },
+    {
+      "game_id": "cn04-2fe56bfb",
+      "score": 0.0,
+      "actions": 82,
+      "levels": 0
+    },
+    {
+      "game_id": "dc22-fdcac232",
+      "score": 0.0,
+      "actions": 81,
+      "levels": 0
+    },
+    {
+      "game_id": "bp35-0a0ad940",
+      "score": 0.0,
+      "actions": 27,
+      "levels": 0
+    }
+  ],
+  "cat_frontier_games": [
+    {
+      "game_id": "su15-1944f8ab",
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 600
+    },
+    {
+      "game_id": "ar25-0c556536",
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 600
+    },
+    {
+      "game_id": "cn04-2fe56bfb",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "ft09-0d8bbf25",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "m0r0-492f87ba",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "sc25-635fd71a",
+      "levels": 2,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "lp85-305b61c3",
+      "levels": 1,
+      "levels_total": 8,
+      "actions": 600
+    },
+    {
+      "game_id": "ka59-38d34dbb",
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 600
+    },
+    {
+      "game_id": "g50t-5849a774",
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 600
+    },
+    {
+      "game_id": "sb26-7fbdac44",
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 600
+    },
+    {
+      "game_id": "bp35-0a0ad940",
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 600
+    },
+    {
+      "game_id": "s5i5-18d95033",
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 600
+    },
+    {
+      "game_id": "tr87-cd924810",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "lf52-271a04aa",
+      "levels": 0,
+      "levels_total": 10,
+      "actions": 600
+    },
+    {
+      "game_id": "sk48-d8078629",
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 600
+    },
+    {
+      "game_id": "wa30-ee6fef47",
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 600
+    },
+    {
+      "game_id": "r11l-495a7899",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "cd82-fb555c5d",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "vc33-5430563c",
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 600
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "levels": 0,
+      "levels_total": 7,
+      "actions": 600
+    },
+    {
+      "game_id": "sp80-589a99af",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "dc22-fdcac232",
+      "levels": 0,
+      "levels_total": 6,
+      "actions": 600
+    },
+    {
+      "game_id": "re86-8af5384d",
+      "levels": 0,
+      "levels_total": 8,
+      "actions": 600
+    },
+    {
+      "game_id": "tu93-0768757b",
+      "levels": 0,
+      "levels_total": 9,
+      "actions": 600
+    }
+  ],
+  "cat_prediction_counts": {
+    "held_out_toy": {
+      "transitions": 2,
+      "exact": 2,
+      "identity_exact": 0
+    },
+    "ls20_masked_log": {
+      "transitions": 250,
+      "exact": 206,
+      "identity_exact": 167
+    }
+  },
+  "npass_games": [
+    {
+      "game_id": "ar25-0c556536",
+      "physical_actions": 7807,
+      "discovery": [
+        0.0070727878975205515,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "bp35-0a0ad940",
+      "physical_actions": 3438,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "cd82-fb555c5d",
+      "physical_actions": 6882,
+      "discovery": [
+        0.8899964400142399,
+        0.0020336337603540553,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.2121859997923734,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "cn04-2fe56bfb",
+      "physical_actions": 5014,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "dc22-fdcac232",
+      "physical_actions": 7957,
+      "discovery": [
+        0.13908844922572364,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.057709498244013196,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "ft09-0d8bbf25",
+      "physical_actions": 1624,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "g50t-5849a774",
+      "physical_actions": 3017,
+      "discovery": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "ka59-38d34dbb",
+      "physical_actions": 6664,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "lf52-271a04aa",
+      "physical_actions": 8018,
+      "discovery": [
+        15.60737692424935,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "lp85-305b61c3",
+      "physical_actions": 8114,
+      "discovery": [
+        72.24999999999999,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "physical_actions": 7442,
+      "discovery": [
+        0.39510204081632655,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.4236546339413886,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "m0r0-492f87ba",
+      "physical_actions": 6299,
+      "discovery": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        46.48760330578512,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "r11l-495a7899",
+      "physical_actions": 1290,
+      "discovery": [
+        57.550535077288934,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        61.73469387755102,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "re86-8af5384d",
+      "physical_actions": 6606,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "s5i5-18d95033",
+      "physical_actions": 3364,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "sb26-7fbdac44",
+      "physical_actions": 8014,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "sc25-635fd71a",
+      "physical_actions": 3123,
+      "discovery": [
+        5.837574884014234,
+        0.034082840236686396,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "sk48-d8078629",
+      "physical_actions": 8014,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "sp80-589a99af",
+      "physical_actions": 2646,
+      "discovery": [
+        0.35023406504083754,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        4.000000000000001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "su15-1944f8ab",
+      "physical_actions": 2354,
+      "discovery": [
+        0.17627177903385585,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "tn36-ef4dde99",
+      "physical_actions": 4149,
+      "discovery": [
+        0.03526637131080694,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "tr87-cd924810",
+      "physical_actions": 8014,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "tu93-0768757b",
+      "physical_actions": 1598,
+      "discovery": [
+        0.45718772558604887,
+        15.229030339083879,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        111.41975308641976,
+        115.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "vc33-5430563c",
+      "physical_actions": 3364,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game_id": "wa30-ee6fef47",
+      "physical_actions": 2502,
+      "discovery": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "replay": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "kaggle": {
+    "source": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard",
+    "checked_on": "2026-12-11",
+    "public_receipts": {
+      "tcca-public": {
+        "submitted_utc": "2026-07-14T10:41:01Z",
+        "score": 0.23,
+        "private_score": 0.14
+      },
+      "virgil-cc-public": {
+        "submitted_utc": "2026-07-13T06:13:03Z",
+        "score": 0.21
+      },
+      "virgil-cx-public": {
+        "submitted_utc": "2026-08-28T02:14:26Z",
+        "score": 0.06
+      },
+      "zerostar-public-1": {
+        "submitted_utc": "2026-10-30T23:39:43Z",
+        "score": 28.4
+      },
+      "zerostar-public-2": {
+        "submitted_utc": "2026-10-31T20:38:07Z",
+        "score": 20.27
+      },
+      "zerostar-public-3": {
+        "submitted_utc": "2026-11-01T19:03:58Z",
+        "score": 6.15
+      }
+    },
+    "zerostar_final_private": {
+      "score": 31.7,
+      "position": 1121,
+      "teams": 4926
+    },
+    "zerostar_attempt1_private_receipt": 31.7
+  },
+  "arc1_76_gate": {
+    "batch_size": 40,
+    "solved_by_batch_and_run": [
+      [
+        11,
+        5,
+        11,
+        11,
+        8,
+        5,
+        6,
+        9,
+        7,
+        3
+      ],
+      [
+        11,
+        5,
+        11,
+        11,
+        8,
+        5,
+        6,
+        9,
+        7,
+        3
+      ],
+      [
+        11,
+        5,
+        11,
+        11,
+        8,
+        5,
+        6,
+        9,
+        7,
+        3
+      ]
+    ]
+  },
+  "arc2_november_30": {
+    "date": "2026-11-30",
+    "solved": 7,
+    "tasks": 120
+  }
+}

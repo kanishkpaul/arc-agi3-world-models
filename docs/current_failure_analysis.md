@@ -1,31 +1,11 @@
-# Current failure analysis
+# What went wrong with IWM
 
-This note covers the historical `iwm` prototype summarized in the main README,
-not the later Virgil result.
+The toy runs worked. The live run got zero levels. There were three things I could trace it back to.
 
-## Observed result
+1. **I was looking at pixel changes.** The HUD and animations changed even when the mechanic I was testing hadn't. The rule learner picked up that noise.
+2. **I didn't ground clicks.** A click at `(0, 0)` could go into the model as evidence about clicking in general. The coordinates are part of the action, and what happens can depend on exactly where you click.
+3. **One example was enough to make a rule.** The model would trust an effect after seeing it once. Planning on top of that made a bad guess more expensive.
 
-The prototype completed zero official ARC-AGI-3 levels. Its offline toy demos
-worked, but the live environment exposed three interacting failures.
+After this I started checking predictions against replay, keeping action parameters explicit, and testing against a baseline that just copies the last frame.
 
-## Failure modes
-
-1. **Pixel-first deltas polluted the evidence.** HUD changes, animation, and
-   unrelated pixel differences were treated like game mechanics. The rule
-   learner accumulated noisy effects instead of compact object-level changes.
-2. **Parameterized clicks were not grounded.** `ACTION6(0,0)` could enter the
-   evidence as though it represented the click action generally, even though a
-   click's coordinates are the action. Rules learned from that representation
-   could not transfer to other targets.
-3. **One-example rules became overconfident.** A transition observed once could
-   become an executable rule without enough counterexamples or uncertainty
-   tracking. Planning inside a wrong rule model then amplified the initial
-   mistake.
-
-## What changed in later work
-
-The later prototypes moved evaluation toward typed scenes, explicit action
-data, replay verification, identity baselines, and divergence checks. The
-important lesson was not that a world-model loop is sufficient by itself, but
-that every abstraction entering the loop must remain grounded in observations
-and falsifiable by replay.
+[Run data](results/prototypes.md#iwm)

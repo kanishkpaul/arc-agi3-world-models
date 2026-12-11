@@ -1,22 +1,15 @@
-# Research record
+# ARC results
 
-[← Repository home](../README.md)
+Start here if you came for a number or want to check a run. [Back to the project](../README.md)
 
-Each card puts the protocol and limitations next to the headline number.
-
-| Read | What it covers |
+| Result | Where to look |
 | :--- | :--- |
-| [0SR](results/0sr.md) | Static ARC-AGI-1 and ARC-AGI-2: 70/400 from an 84 KB solver, with the live video |
-| [Kaggle leaderboard](results/kaggle.md) | Every ARC Prize 2026 ARC-AGI-3 submission, hidden games |
-| [ARC-AGI-3 public games](results/arc-agi-3-public25.md) | Every run on the 25 public games, side by side |
-| [Virgil LS20](virgil-result-card.md) | A replayable first-level completion from a model plan |
-| [Virgil CX](results/virgil-cx.md) | Research regression, competition-style run, exact reproduction |
-| [Virgil N-pass](results/npass.md) | Discovery, replay and per-game maximum |
-| [Historical prototypes](results/prototypes.md) | TCCA, IWM and Categorical Cat |
-| [How the numbers are kept honest](rigour.md) | Pre-registration, gates, replication, checkable tables |
-| [Evaluation guide](evaluation.md) | Score units, protocols, evidence levels, comparison limits |
-| [History](history.md) | Dated chronology and timeline |
-| [Public scope](public-scope.md) | What is published and what stays private |
-| [Earlier IWM failure note](current_failure_analysis.md) | Previously published diagnosis of a historical prototype |
+| 0SR · **76/400** on ARC-AGI-1 and **7/120** on ARC-AGI-2 | [Static ARC runs](results/0sr.md) |
+| Zerostar · **31.70** on the final private board | [Kaggle results](results/kaggle.md) |
+| Zerostar · **49.50%** on the public games | [The 25 public games](results/arc-agi-3-public25.md) |
+| Virgil · first LS20 level in **76 actions** | [Trace and replay](virgil-result-card.md) |
+| Virgil CC and CX · public runs and frozen reruns | [CC and CX results](results/virgil-cx.md) |
+| Virgil N-pass · all **12** scores | [Discovery and replay](results/npass.md) |
+| TCCA, IWM, Categorical Cat | [The early runs](results/prototypes.md) |
 
-For machine-readable data, start with [`evidence/results-v2`](../evidence/results-v2/README.md); the first release is in [`evidence/results-v1`](../evidence/results-v1/README.md).
+[Check all seven](../evidence/results-v3/README.md) · [How I counted](evaluation.md) · [What I reran](rigour.md) · [Timeline](history.md) · [What's public](public-scope.md)

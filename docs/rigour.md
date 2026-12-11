@@ -1,38 +1,15 @@
-# How the numbers are kept honest
+# What I checked
 
-[← Research record](README.md)
+[All results](README.md) · [Saved evidence](../evidence/results-v3/README.md)
 
-These are research results, not marketing. The practices below are why each number on this site means what it says. They describe the process; the methods themselves stay private until the papers are out.
+## Try the checks
 
-## Pre-registration
+Run `python scripts/verify_results.py` from the repo root. It checks file hashes, recomputes the scores with public outcome rows, and works through all **12 N-pass numbers**. It also checks the saved score receipts against the recorded totals. For an end-to-end check of a game, [replay the 76 LS20 actions](virgil-result-card.md#run-the-replay).
 
-Every experiment is written down before it runs. The entry records:
+## Experiments I ran again
 
-- the hypothesis and the arms;
-- the data split and the compute caps;
-- the metric and the number of replicates;
-- a **promotion rule** and a **kill rule**.
+- **0SR budget.** The ledger records the proposed change, the comparison runs, the resource cap, and what it took to keep the change. The November 12 runs got the same default result three times, and all three reached **76/400** when I lifted the editor cap.
+- **0SR C port.** I compared it answer for answer with the reference across **6,240 paired task runs**. They agreed on every one.
+- **Virgil CX.** On September 24 I reran both July evaluations from frozen builds and got the same results.
 
-Results are appended to that entry afterwards; the entry is never rewritten to fit them. Directions that miss their bar are killed, and their numbers are kept. The static-ARC line alone records about ten killed directions.
-
-## Frozen splits and gated public runs
-
-- Development, validation and confirmation splits are frozen in advance.
-- A change is promoted only when it gains on development, loses **nothing** on validation, and holds on freshly generated task instances.
-- Public evaluation sets are scored only at milestone gates, never in a tuning loop.
-- When a public set has been seen during development, its score is labelled descriptive.
-
-## Replication
-
-- Headline runs are repeated; 0SR's final gate ran three times with identical answers.
-- Ported code must reproduce its reference exactly. 0SR's C port matched its reference on all 6,240 paired task runs.
-- ARC-AGI-3 local scores were checked against the official scorer. One run's per-game scores matched the official formula to 10⁻¹⁴.
-- Two historical Virgil CX evaluations were rerun from frozen commits on 2026-09-24 and reproduced exactly.
-
-## Separate protocols, separate rows
-
-Public-game research runs, notebook-style competition runs and the Kaggle leaderboard (which scores hidden games) are reported in separate tables. A public-game score is never presented as a leaderboard result. The gap is large: an entry that scored 49.5% on the 25 public games scored 6.15 on the leaderboard.
-
-## Checkable tables
-
-Every aggregate on this site comes from a sanitized table in [`evidence/`](../evidence/). The tables are recomputed by `scripts/verify_results.py` in CI, and the README figures are generated from the same records by `scripts/make_figures.py`. This verifies the arithmetic and internal consistency. It does not rerun private solvers.
+[How each score was measured](evaluation.md)

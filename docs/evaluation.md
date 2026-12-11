@@ -1,47 +1,28 @@
-# Reading the results
+# How I counted
 
-[← Research record](README.md)
+[All results](README.md)
 
-## Score units
+## What the numbers mean
 
-**ARC-AGI-1 and ARC-AGI-2** are scored as the share of tasks answered exactly, with two attempts per test input. 70/400 means 70 tasks fully correct.
+**Static ARC.** The solver gets up to two guesses per test input. I count a task as solved when it gets every test input exactly right.
 
-**ARC-AGI-3** uses Relative Human Action Efficiency (RHAE). Completion and action efficiency both affect the score. A score of 1.44495% is not 1.44495% of games solved. Report level coverage and full-game wins separately.
+**ARC-AGI-3.** Relative Human Action Efficiency (RHAE) gives credit for finishing levels and factors in how many actions the agent used against the human baseline. I also report how many levels it cleared and how many whole games it won. [Official scoring rules](https://docs.arcprize.org/methodology)
 
-The [official methodology](https://docs.arcprize.org/methodology) explains the metric. Historical result reproduction requires the original environment and scoring versions; a current documentation page does not retroactively fix their evaluation conditions.
+## Which run the score comes from
 
-## Protocols
-
-| Label | Meaning in this record |
+| Label | What I measured |
 | :--- | :--- |
-| Offline benchmark | Local evaluation on public games; not a final private leaderboard result |
-| Online run | Interactions recorded through the official API; completion and score finalization must be established separately |
-| Research regression | Development evaluation, including the documented fresh-replay behavior |
-| Competition-style public test | Notebook artifact tested on public games under specified construction/reset rules |
-| Per-game maximum | Each game's best score selected from multiple plays; not one single-pass result |
-| Single-game demonstration | One bounded example; no claim of broad game competence |
-| Single pass, Kaggle notebook | One play per public game inside a Kaggle notebook under its time limit |
-| Kaggle public leaderboard | Kaggle re-runs the submitted notebook on hidden games; one draw per submission; not the final private leaderboard |
-| Gated public evaluation (static ARC) | Public evaluation set scored only at milestone gates; descriptive when the set was inspected during development |
+| Public-game run | The games anyone can play or study. |
+| Research regression | The run under my research rules, including fresh replay where I used it. |
+| Competition-style public run | The submission build on public games with competition-style reset rules. |
+| N-pass, all games | The average over all 25 games, including the ones that scored zero. |
+| N-pass, completed levels | The average based on levels the agent finished. The table tells you which games count. |
+| Kaggle public board | The public leaderboard split of the hidden competition games. |
+| Kaggle final private board | The separate hidden split that decides final standings. |
+| Single-game replay | Whether the same actions give the same observed frames and level change. |
 
-The result cards report the interaction conditions needed to interpret their numbers. Detailed solver configurations remain private.
+## Where the numbers come from
 
-## Evidence levels
+I saved the outcome rows where I had them. The offline script recalculates those scores, and the LS20 replay checks frame hashes against the official environment. The Kaggle scores and Categorical Cat's stopped July run have official records. The [evidence bundle](../evidence/results-v3/README.md) gives the source for each archived result.
 
-**Replayable observation record.** The existing LS20 artifacts include a trace, hashes, and a script to check the recorded actions against the official environment. The public material does not independently establish the private plan-generation mechanism.
-
-**Recalculable summary.** TCCA, N-pass, the Virgil CX reproduction and the Zerostar public-game runs have sanitized per-game outcome tables. Their arithmetic can be recomputed locally. This does not rerun the private solvers or establish that the source records are authentic.
-
-**Leaderboard record.** A score, and a rank where recorded, as shown by the Kaggle leaderboard or submissions listing.
-
-**Documented historical aggregate.** IWM, Categorical Cat, the CX cards and the 0SR card report measurements from preserved run or phase records. Full raw runs and implementations are private; these rows are not independently reproducible from this repository.
-
-## Public games are not hidden games
-
-The 25 ARC-AGI-3 public games can be studied before a run. The Kaggle leaderboard scores games the entrant never sees. Across this record, public-game scores have been a poor predictor of hidden-game scores: one configuration scored 49.50% on the public games and 6.15 on the leaderboard. Treat the two kinds of number as answers to different questions.
-
-## Comparison limits
-
-These experiments change code, budgets, information, and interaction protocols. They do not form a matched scaling study, a causal component ablation, or an unseen-game generalization test. Efficient replay on completed levels does not establish efficient discovery of unfamiliar ones.
-
-No result here establishes superior intelligence per dollar. Action efficiency is not a full accounting of compute, model induction, retries, or development cost.
+[What I reran](rigour.md)

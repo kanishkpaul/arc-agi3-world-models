@@ -1,48 +1,38 @@
-# Virgil CX
+# Virgil CC and CX
 
-[← Research record](../README.md) · [Evaluation guide](../evaluation.md)
+[All results](../README.md) · [How I counted](../evaluation.md)
 
-Two historical evaluations of Virgil CX use different interaction protocols. Keeping them separate is necessary to interpret the result.
+CC's best public-game run was **2.01558%** with the floor v3 controller and fresh replay. On Kaggle public, CC reached **0.21**. [Kaggle results](kaggle.md)
+
+I tested CX two ways. I wanted to know what it could do when it got a fresh replay, and what the submission build could do under competition-style resets.
 
 ## Research regression
 
-| Measurement | Recorded value |
+| Measurement | Result |
 | :--- | ---: |
-| Mean environment score | 2.232680% |
-| Public games evaluated | 25 |
-| Games with nonzero score | 13 |
-| Completed levels | 16 |
+| Mean environment score | **2.232680%** |
+| Public games | 25 |
+| Games with a score | 13 |
+| Levels completed | 16 |
 | Combined engine calls | 61,098 |
 
-**Run:** July 19, 2026 public-25 confirmation r5. The preserved phase report documents the final confirmation after reset-boundary normalization.
-
-**Protocol:** exploration and fresh-environment replay under a research regression harness. Discovery and replay interact with the environment and must remain part of the accounting.
-
-**Supports:** a historical result under that harness. It does not establish single-play competition parity, hidden-game performance, or broad autonomous world-model induction.
+This is the July 19 public-25 confirmation r5, with the reset boundaries normalized. I counted environment calls from exploration and the fresh replay.
 
 ## Competition-style public run
 
-| Measurement | Recorded value |
+| Measurement | Result |
 | :--- | ---: |
-| Mean environment score | 0.561637954% |
-| Public games evaluated | 25 |
-| Games with nonzero score | 14 |
-| Completed levels | 17 |
+| Mean environment score | **0.561637954%** |
+| Public games | 25 |
+| Games with a score | 14 |
+| Levels completed | 17 |
 | Engine calls | 64,581 |
 | Elapsed time | 983.36 seconds |
 
-**Run:** July 19, 2026 competition-mode public25 r1. The evaluated policy was extracted from the notebook artifact.
-
-**Protocol:** one environment construction per game, restricted level-reset semantics after construction, and isolated game processes. Score authority was the official local scorecard. This was a public-game artifact test, not evidence of a final private competition score.
-
-**Supports:** the exact notebook artifact completed the documented public evaluation with limited score and completion. The historical score gate failed. The stronger research-regression score cannot substitute for that failure.
+This is the July 19 competition-mode public25 r1. I ran the submission policy in an isolated process for each game, set up the environment once, restricted level resets after setup, and used the official local scorecard. It missed the score gate I had set.
 
 ## Reproduced
 
-On September 24, 2026, both evaluations were rerun from frozen copies of the source and reproduced their July results exactly: 2.232680% with 16 levels, and 0.561638% with 17 levels across 14 scoring games. Per-game rows from the reproduction are in [`public25-per-game.csv`](../../evidence/results-v2/public25-per-game.csv) and are recomputed by `scripts/verify_results.py`.
+On September 24 I reran both evaluations from frozen source and got the same numbers back. The two scores are under different rules. The outcome rows let you check the averages for each run.
 
-## Comparing the rows
-
-The difference illustrates why protocols belong next to performance claims. It is not a controlled ablation, and its ratio is not a measured architectural improvement.
-
-The [public summary records](../../evidence/results-v1/records.json) transcribe the preserved phase reports. Full solver code and raw runs remain private. The reproduction's per-game tables make the aggregates recalculable; the runs themselves cannot be re-executed from this repository.
+[Per-game rows](../../evidence/results-v2/public25-per-game.csv) · [Archived summaries](../../evidence/results-v1/records.json) · [Verification commands](../../evidence/results-v3/README.md#reproduction)

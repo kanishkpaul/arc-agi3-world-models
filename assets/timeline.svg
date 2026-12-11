@@ -20,10 +20,10 @@
 <text x="953.3" y="270" fill="#6e7781" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">OCT</text>
 <path d="M1094.1 235V245" stroke="#6e7781"/>
 <text x="1100.1" y="270" fill="#6e7781" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">NOV</text>
-<path d="M161.6 98V232" stroke="#8b8d98" stroke-opacity="0.5" stroke-dasharray="2 4"/>
-<circle cx="161.6" cy="240" r="6" fill="#8b8d98"/>
-<text x="169.6" y="88" text-anchor="start" fill="#f0f3f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">TCCA</text>
-<text x="169.6" y="108" text-anchor="start" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">first offline benchmark</text>
+<path d="M100.1 98V232" stroke="#8b8d98" stroke-opacity="0.5" stroke-dasharray="2 4"/>
+<circle cx="100.1" cy="240" r="6" fill="#8b8d98"/>
+<text x="108.1" y="88" text-anchor="start" fill="#f0f3f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">TCCA</text>
+<text x="108.1" y="108" text-anchor="start" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">first results posted</text>
 <path d="M516.6 146V232" stroke="#d6409f" stroke-opacity="0.5" stroke-dasharray="2 4"/>
 <circle cx="516.6" cy="240" r="6" fill="#d6409f"/>
 <text x="524.6" y="136" text-anchor="start" fill="#f0f3f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">IWM → Categorical Cat</text>
@@ -39,9 +39,9 @@
 <path d="M1084.6 98V232" stroke="#ffc53d" stroke-opacity="0.5" stroke-dasharray="2 4"/>
 <circle cx="1084.6" cy="240" r="6" fill="#ffc53d"/>
 <text x="1076.6" y="88" text-anchor="end" fill="#f0f3f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">0SR</text>
-<text x="1076.6" y="108" text-anchor="end" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">static ARC: 10 → 34 → 50 → 70 of 400</text>
+<text x="1076.6" y="108" text-anchor="end" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">later reached 76/400 on ARC-AGI-1</text>
 <path d="M1094.1 146V232" stroke="#e5484d" stroke-opacity="0.5" stroke-dasharray="2 4"/>
 <circle cx="1094.1" cy="240" r="6" fill="#e5484d"/>
 <text x="1086.1" y="136" text-anchor="end" fill="#f0f3f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Zerostar</text>
-<text x="1086.1" y="156" text-anchor="end" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">Kaggle #1,377 of 5,012</text>
+<text x="1086.1" y="156" text-anchor="end" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">Kaggle final private · 31.70</text>
 </svg>

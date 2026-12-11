@@ -28,8 +28,7 @@
         "rank": null,
         "field_size": null
       },
-      "public_table": "kaggle-leaderboard.csv",
-      "limitation": "Rank and field size not recorded. Final private-leaderboard score not recorded in the source records"
+      "public_table": "kaggle-leaderboard.csv"
     },
     {
       "id": "kaggle-tcca-2026-04-11",
@@ -46,8 +45,7 @@
         "rank": null,
         "field_size": null
       },
-      "public_table": "kaggle-leaderboard.csv",
-      "limitation": "Rank and field size not recorded. Final private-leaderboard score not recorded in the source records"
+      "public_table": "kaggle-leaderboard.csv"
     },
     {
       "id": "kaggle-virgil-cc-floor-v1",
@@ -65,7 +63,7 @@
         "field_size": null
       },
       "public_table": "kaggle-leaderboard.csv",
-      "limitation": "Rank and field size not recorded. Local public-game score for the same agent: public25-virgil-cc-floor-v1. Final private-leaderboard score not recorded in the source records"
+      "limitation": "Rank and field size not recorded. Local public-game score for the same agent: public25-virgil-cc-floor-v1."
     },
     {
       "id": "kaggle-virgil-cc-floor-v2",
@@ -83,7 +81,7 @@
         "field_size": null
       },
       "public_table": "kaggle-leaderboard.csv",
-      "limitation": "Rank and field size not recorded. Local public-game score for the same agent: public25-virgil-cc-floor-v2. Final private-leaderboard score not recorded in the source records"
+      "limitation": "Rank and field size not recorded. Local public-game score for the same agent: public25-virgil-cc-floor-v2."
     },
     {
       "id": "kaggle-virgil-cx-competition",
@@ -101,25 +99,24 @@
         "field_size": null
       },
       "public_table": "kaggle-leaderboard.csv",
-      "limitation": "Submission date, rank and field size not recorded, and no submission artifact is preserved; the score rests on the results summary alone. Public-game score for the same notebook: public25-virgil-cx-competition-2026-09-24. Final private-leaderboard score not recorded in the source records"
+      "limitation": "Submission date, rank and field size not recorded, and no submission artifact is preserved; the score rests on the results summary alone. Public-game score for the same notebook: public25-virgil-cx-competition-2026-09-24."
     },
     {
-      "id": "kaggle-virgil-cc-floor-v3",
-      "label": "Virgil CC floor v3 (attribution owner-reported)",
+      "id": "kaggle-tcca-2026-07-14",
+      "label": "TCCA best submission",
       "measurement_date": "2026-10-30",
-      "submission_date": null,
-      "date_basis": "Team best score and rank read from a leaderboard snapshot taken 2026-10-30; submission date not recorded",
+      "submission_date": "2026-07-14",
+      "date_basis": "Rank from the October 30 leaderboard snapshot; submission date from Kaggle receipt",
       "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games",
       "evidence_status": "leaderboard_record",
       "leaderboard": "kaggle_public",
-      "source_record": "preserved leaderboard snapshot of 2026-10-30 and an owner report of 2026-07-19",
+      "source_record": "Kaggle submission receipt and October 30 public leaderboard snapshot",
       "metrics": {
         "score_percent": 0.23,
         "rank": 3492,
         "field_size": 4994
       },
-      "public_table": "kaggle-leaderboard.csv",
-      "limitation": "The snapshot establishes 0.23 as the programme's best public-leaderboard score before October 30. Attributing it to floor v3 rests on the owner's report; the submission log records v3 as pending and no v3 submission artifact is preserved. Final private-leaderboard score not recorded in the source records"
+      "public_table": "kaggle-leaderboard.csv"
     },
     {
       "id": "kaggle-zerostar-attempt-1",
@@ -127,7 +124,7 @@
       "measurement_date": "2026-10-31",
       "submission_date": "2026-10-30",
       "date_basis": "Score and rank read from the leaderboard snapshot taken after scoring; submission date in UTC",
-      "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games; notebook built on a public community baseline notebook",
+      "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games",
       "evidence_status": "leaderboard_record",
       "leaderboard": "kaggle_public",
       "source_record": "preserved project journal and leaderboard snapshot of 2026-10-31",
@@ -137,7 +134,7 @@
         "field_size": 5012
       },
       "public_table": "kaggle-leaderboard.csv",
-      "limitation": "One draw: identical notebooks varied by several points between submissions in the same competition, so no effect is claimed for the changes made to the baseline. Final private-leaderboard score not recorded in the source records"
+      "limitation": "One draw: identical notebooks varied by several points between submissions in the same competition, so no effect is claimed for the changes made to the baseline."
     },
     {
       "id": "kaggle-zerostar-attempt-2",
@@ -145,7 +142,7 @@
       "measurement_date": "2026-11-01",
       "submission_date": "2026-10-31",
       "date_basis": "Score recorded when the submission completed; submission date in UTC",
-      "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games; notebook built on a public community baseline notebook",
+      "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games",
       "evidence_status": "leaderboard_record",
       "leaderboard": "kaggle_public",
       "source_record": "preserved project journal and leaderboard snapshot of 2026-11-01",
@@ -155,7 +152,7 @@
         "field_size": null
       },
       "public_table": "kaggle-leaderboard.csv",
-      "limitation": "The leaderboard ranks a team by its best entry, so this entry has no rank of its own; the team stood at rank 1413 of 5029 on 2026-11-01 on the strength of attempt 1. One draw. Final private-leaderboard score not recorded in the source records"
+      "limitation": "The leaderboard ranks a team by its best entry, so this entry has no rank of its own; the team stood at rank 1413 of 5029 on 2026-11-01 on the strength of attempt 1. One draw."
     },
     {
       "id": "kaggle-zerostar-attempt-3",
@@ -163,7 +160,7 @@
       "measurement_date": "2026-11-03",
       "submission_date": "2026-11-01",
       "date_basis": "Score read from the Kaggle submissions listing on 2026-11-03; submission date in UTC",
-      "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games; notebook built on a public community baseline notebook",
+      "protocol": "ARC Prize 2026 ARC-AGI-3 Kaggle competition submission, re-run by Kaggle on hidden games",
       "evidence_status": "leaderboard_record",
       "leaderboard": "kaggle_public",
       "source_record": "preserved project journal (Kaggle submissions listing of 2026-11-03)",
@@ -173,7 +170,7 @@
         "field_size": null
       },
       "public_table": "kaggle-leaderboard.csv",
-      "limitation": "No rank of its own (the team's best entry remained attempt 1). The same configuration scored 49.50 on the 25 public games (public25-zerostar-r3); the hidden-game run was not diagnosed. One draw. Final private-leaderboard score not recorded in the source records"
+      "limitation": "No rank of its own (the team's best entry remained attempt 1). The same configuration scored 49.50 on the 25 public games (public25-zerostar-r3); the hidden-game run was not diagnosed. One draw."
     },
     {
       "id": "public25-virgil-cc-floor-v1",
@@ -270,7 +267,7 @@
       "label": "Zerostar configuration A (R1)",
       "measurement_date": "2026-10-31",
       "date_basis": "Run start date (UTC) in the preserved run summary",
-      "protocol": "Kaggle notebook run, not submitted, on the 25 public games; one pass per game under the notebook's non-submission time limit; notebook built on a public community baseline notebook",
+      "protocol": "Kaggle notebook run, not submitted, on the 25 public games; one pass per game under the notebook's non-submission time limit",
       "evidence_status": "recalculable_summary",
       "source_record": "preserved per-game benchmark export and run summary",
       "metrics": {
@@ -291,7 +288,7 @@
       "label": "Zerostar configuration B (R2)",
       "measurement_date": "2026-10-31",
       "date_basis": "Run start date (UTC) in the preserved run summary",
-      "protocol": "Kaggle notebook run, not submitted, on the 25 public games; one pass per game under the notebook's non-submission time limit; notebook built on a public community baseline notebook",
+      "protocol": "Kaggle notebook run, not submitted, on the 25 public games; one pass per game under the notebook's non-submission time limit",
       "evidence_status": "recalculable_summary",
       "source_record": "preserved per-game benchmark export and run summary",
       "metrics": {
@@ -312,7 +309,7 @@
       "label": "Zerostar configuration C (R3)",
       "measurement_date": "2026-11-01",
       "date_basis": "Run start date (UTC) in the preserved run summary",
-      "protocol": "Kaggle notebook run, not submitted, on the 25 public games; one pass per game under the notebook's non-submission time limit; notebook built on a public community baseline notebook",
+      "protocol": "Kaggle notebook run, not submitted, on the 25 public games; one pass per game under the notebook's non-submission time limit",
       "evidence_status": "recalculable_summary",
       "source_record": "preserved per-game benchmark export and run summary",
       "metrics": {

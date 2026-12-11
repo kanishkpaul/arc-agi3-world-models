@@ -1,43 +1,25 @@
 # Virgil N-pass
 
-[← Research record](../README.md) · [Evaluation guide](../evaluation.md)
+[All results](../README.md) · [How I counted](../evaluation.md)
 
-A historical research run measured discovery followed by replay across the 25 public games.
+I used the first play to discover how the game worked. The second play started fresh and tried to replay what worked before going further. I ran this across **25 games**, with **183 available levels** and **127,314 actions** between the two plays. It won zero full games.
 
-| Aggregation | Mean score |
-| :--- | ---: |
-| Discovery play | 0.576725626% |
-| Replay play | 1.341571591% |
-| Each game's better play | 1.444953788% |
+## Full score matrix
 
-| Coverage and cost | Recorded value |
-| :--- | ---: |
-| Public games | 25 |
-| Games with nonzero score | 14 |
-| Completed levels | 17 / 183 |
-| Full-game wins | 0 |
-| Physical scorecard actions | 127,314 |
-| Historical aggregate wall time | 2,655.21 seconds |
-| Sum of exported per-game times | 2,641.08 seconds |
+| Play | All levels, all games | All levels, scoring games | Completed levels, all games | Completed levels, scoring games |
+| :--- | ---: | ---: | ---: | ---: |
+| Discovery | 0.57673% | 1.02987% | 14.36331% | 25.64876% |
+| Replay | 1.34157% | 2.39566% | 36.51663% | 65.20827% |
+| Best score per game | **1.44495%** | 2.58027% | 38.66382% | **69.04253%** |
 
-## Protocol
+I counted 25 games in the all-games columns and 14 in the scoring-games columns. In the completed-level columns I use just the levels the agent cleared. In the last row I keep whichever play scored higher for each game.
 
-The preserved September 12, 2026 result uses two substantive plays per game: discovery, followed by reuse of discovered behavior and further exploration. Empty scorecard entries are not additional substantive attempts. This research protocol is not presented as a rules-conforming competition result.
+Discovery cleared **17** levels and replay cleared **15**. Picking the best scoring play in each game gives **16** cleared levels. Picking by level count gives **17**. Replay scored lower than discovery on three games.
 
-The maximum column selects the better score separately for each game. It is not the score of one universal single pass. Physical action totals include all recorded plays; nominal controller budgets omit some prefix and recovery interactions. The two wall-time values have different accounting boundaries and should not be silently interchanged.
+The whole run took **2,655.21 seconds**. The per-game times add up to **2,641.08 seconds**.
 
-## What the result shows
+## Check the results
 
-Replay improved the mean score, but completed levels remained limited and no full game was won. Replay also scored worse than discovery on three games. Useful reuse of an observed solution is not evidence of general mechanic recovery or cross-game transfer.
+Run `python scripts/verify_results.py` from the repo root. It computes all 12 scores from the per-level outcomes.
 
-This result belongs to the evaluated bank/replay controller. It is not attributed to a separate self-play/search implementation.
-
-## Check the public arithmetic
-
-The sanitized [per-game table](../../evidence/results-v1/npass-per-game.csv) contains outcome measurements only. From the repository root:
-
-```bash
-python scripts/verify_results.py
-```
-
-The script recomputes mean scores, coverage, physical actions, and replay regressions from that table and compares them with [records.json](../../evidence/results-v1/records.json). This verifies the published arithmetic, not the private algorithm or the provenance of the original interactions. Full action sequences, solution banks, models, and raw logs are not included.
+[Matrix CSV](../../evidence/results-v3/npass-matrix.csv) · [Per-game counts](../../evidence/results-v1/npass-per-game.csv) · [Per-level scores](../../evidence/results-v3/outcomes.json)
